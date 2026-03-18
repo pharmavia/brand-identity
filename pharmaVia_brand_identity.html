@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmaVia — Brand Identity</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --emerald: #10b981;
+    --emerald-dark: #059669;
+    --emerald-light: #6ee7b7;
+    --emerald-pale: #d1fae5;
+    --slate: #334155;
+    --slate-mid: #475569;
+    --slate-light: #94a3b8;
+    --zinc: #71717a;
+    --zinc-light: #f4f4f5;
+    --zinc-dark: #27272a;
+    --white: #ffffff;
+    --off-white: #f8fafc;
+    --ink: #0f172a;
+    --ink-soft: #1e293b;
+    --gold: #f59e0b;
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 24px;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(16,185,129,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(16,185,129,.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+    animation: gridDrift 20s linear infinite;
+  }
+  @keyframes gridDrift { to { background-position: 48px 48px; } }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(16,185,129,.18) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1)} 50%{opacity:1;transform:translate(-50%,-50%) scale(1.12)} }
+
+  .logo-mark {
+    position: relative;
+    width: 120px; height: 120px;
+    margin-bottom: 32px;
+    animation: floatIn 1s ease-out both;
+  }
+  @keyframes floatIn { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  .logo-mark svg { width: 100%; height: 100%; }
+
+  .hero-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    background: rgba(16,185,129,.12);
+    border: 1px solid rgba(16,185,129,.25);
+    padding: 6px 16px;
+    border-radius: 99px;
+    margin-bottom: 24px;
+    animation: floatIn 1s .1s ease-out both;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    color: var(--white);
+    text-align: center;
+    letter-spacing: -.03em;
+    line-height: 1;
+    animation: floatIn 1s .2s ease-out both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--emerald);
+  }
+
+  .hero-tagline {
+    font-size: 18px;
+    color: var(--slate-light);
+    text-align: center;
+    max-width: 480px;
+    margin-top: 20px;
+    font-weight: 300;
+    animation: floatIn 1s .35s ease-out both;
+  }
+
+  .hero-divider {
+    width: 1px; height: 64px;
+    background: linear-gradient(to bottom, transparent, var(--emerald), transparent);
+    margin: 48px auto 0;
+    animation: floatIn 1s .5s ease-out both;
+  }
+
+  .hero-essence {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--emerald-light);
+    letter-spacing: .1em;
+    margin-top: 16px;
+    animation: floatIn 1s .6s ease-out both;
+  }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  section {
+    padding: 100px 0;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 56px;
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--emerald);
+    letter-spacing: .15em;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    color: var(--ink);
+    letter-spacing: -.02em;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 40px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,.04);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,.08);
+  }
+
+  .card-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 99px;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+  .tag-green { background: var(--emerald-pale); color: var(--emerald-dark); }
+  .tag-slate { background: #f1f5f9; color: var(--slate); }
+  .tag-ink { background: var(--ink); color: var(--white); }
+
+  .card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    color: var(--ink);
+    margin-bottom: 12px;
+    letter-spacing: -.02em;
+  }
+  .card p { color: var(--slate-mid); font-size: 15px; line-height: 1.7; }
+
+  /* ── LOGO VARIANTS ── */
+  .logo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+
+  .logo-variant {
+    background: var(--white);
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .logo-canvas {
+    height: 220px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    padding: 32px;
+  }
+  .logo-canvas.dark { background: var(--ink); }
+  .logo-canvas.light { background: var(--off-white); }
+  .logo-canvas.gradient { background: linear-gradient(135deg, var(--ink), #0d2b1e); }
+
+  .logo-info { padding: 24px 28px; border-top: 1px solid #f1f5f9; }
+  .logo-info h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .logo-info p { font-size: 13px; color: var(--zinc); line-height: 1.65; }
+
+  /* ── COLOR ── */
+  .color-section { background: var(--ink); border-radius: 24px; padding: 60px; margin: 0; overflow: hidden; position: relative; }
+  .color-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+
+  @media (max-width: 700px) { .color-grid { grid-template-columns: 1fr; } }
+
+  .color-world {
+    border-radius: var(--radius);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .world-patient { background: linear-gradient(135deg, #0d2b1e, #064e3b); border: 1px solid rgba(16,185,129,.2); }
+  .world-pharma { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid rgba(51,65,85,.5); }
+
+  .world-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--slate-light);
+    margin-bottom: 20px;
+  }
+  .world-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .world-desc { font-size: 13px; color: var(--slate-light); line-height: 1.7; margin-bottom: 28px; }
+
+  .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+  .swatch {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: flex-end; justify-content: flex-start;
+    padding: 4px 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: rgba(255,255,255,.6);
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: transform .15s;
+  }
+  .swatch:hover { transform: scale(1.1); }
+
+  .bridge-bar {
+    grid-column: 1 / -1;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: var(--radius);
+    padding: 28px 36px;
+  }
+  .bridge-bar h4 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .bridge-bar p { font-size: 13px; color: var(--slate-light); line-height: 1.7; }
+
+  .gradient-line {
+    width: 100%; height: 6px;
+    background: linear-gradient(90deg, var(--emerald), var(--slate));
+    border-radius: 99px;
+    margin: 20px 0 0;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .typo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 700px) { .typo-grid { grid-template-columns: 1fr; } }
+
+  .typo-card {
+    border-radius: var(--radius);
+    padding: 40px;
+    border: 1px solid;
+    position: relative;
+    overflow: hidden;
+  }
+  .typo-patient {
+    background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+    border-color: rgba(16,185,129,.2);
+  }
+  .typo-pharma {
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    border-color: #e2e8f0;
+  }
+
+  .font-display {
+    font-size: 56px;
+    line-height: 1;
+    margin: 16px 0 8px;
+    letter-spacing: -.03em;
+  }
+  .font-display.serif { font-family: 'DM Serif Display', serif; color: var(--emerald-dark); }
+  .font-display.sans { font-family: 'DM Sans', sans-serif; font-weight: 300; color: var(--slate); }
+
+  .font-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--zinc);
+    letter-spacing: .12em;
+    margin-bottom: 20px;
+  }
+  .font-specimen { font-size: 14px; color: var(--slate-mid); line-height: 1.8; }
+  .font-specimen.large { font-size: 18px; font-weight: 300; }
+
+  .size-scale {
+    display: flex; flex-direction: column; gap: 4px;
+    margin-top: 20px; padding-top: 20px;
+    border-top: 1px solid rgba(0,0,0,.06);
+  }
+  .size-row {
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  .size-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: var(--zinc);
+    width: 32px;
+    letter-spacing: .1em;
+  }
+
+  /* ── TONE ── */
+  .tone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: var(--radius); overflow: hidden; border: 1px solid #e2e8f0; }
+  @media (max-width: 700px) { .tone-grid { grid-template-columns: 1fr; } }
+
+  .tone-panel { padding: 48px 40px; }
+  .tone-patient { background: var(--white); }
+  .tone-pharma { background: var(--ink); }
+
+  .tone-icon { font-size: 36px; margin-bottom: 20px; }
+  .tone-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  .tone-name.green { color: var(--emerald-dark); }
+  .tone-name.white { color: var(--white); }
+
+  .tone-sub { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 20px; }
+  .tone-sub.green { color: var(--emerald); }
+  .tone-sub.slate { color: var(--slate-light); }
+
+  .tone-attrs { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+  .tone-attr {
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .attr-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+  .dot-green { background: var(--emerald); }
+  .dot-slate { background: var(--slate-light); }
+
+  .attr-text { font-size: 14px; line-height: 1.6; }
+  .attr-text.dark { color: var(--slate-mid); }
+  .attr-text.light { color: #94a3b8; }
+
+  .tone-example {
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    font-size: 14px;
+    line-height: 1.75;
+    font-style: italic;
+  }
+  .example-patient {
+    background: var(--emerald-pale);
+    color: var(--emerald-dark);
+    border-left: 3px solid var(--emerald);
+  }
+  .example-pharma {
+    background: rgba(255,255,255,.06);
+    color: #cbd5e1;
+    border-left: 3px solid var(--slate-light);
+  }
+
+  .tone-divider {
+    width: 1px;
+    background: #e2e8f0;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  @media (max-width: 700px) { .tone-divider { display: none; } }
+
+  .tone-divider-inner {
+    position: sticky;
+    top: 50%;
+    background: var(--white);
+    border: 1px solid #e2e8f0;
+    border-radius: 99px;
+    padding: 8px 12px;
+    font-size: 18px;
+    z-index: 1;
+  }
+
+  /* ── BRIDGE SECTION ── */
+  .bridge-full {
+    background: var(--ink);
+    border-radius: 24px;
+    padding: 64px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .bridge-full::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(16,185,129,.15) 0%, transparent 60%);
+  }
+  .bridge-full h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    color: var(--white);
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .bridge-full h2 em { font-style: italic; color: var(--emerald); }
+  .bridge-full p {
+    color: var(--slate-light);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 16px;
+    line-height: 1.8;
+    position: relative;
+  }
+
+  .duality-badges {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .duality-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .15em;
+    padding: 8px 20px;
+    border-radius: 99px;
+    text-transform: uppercase;
+  }
+  .db-green { background: rgba(16,185,129,.15); color: var(--emerald-light); border: 1px solid rgba(16,185,129,.3); }
+  .db-slate { background: rgba(51,65,85,.4); color: var(--slate-light); border: 1px solid rgba(71,85,105,.5); }
+  .db-white { background: rgba(255,255,255,.06); color: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.1); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 40px 0;
+    text-align: center;
+  }
+  footer p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--slate-mid);
+    letter-spacing: .12em;
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 700px) {
+    .logo-grid { grid-template-columns: 1fr; }
+    .color-section { padding: 36px 24px; }
+    .color-grid { grid-template-columns: 1fr; }
+    .bridge-full { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+
+  <div class="logo-mark">
+    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Pixel nodes network -->
+      <circle cx="24" cy="24" r="4" fill="#10b981" opacity=".4"/>
+      <circle cx="96" cy="24" r="4" fill="#10b981" opacity=".4"/>
+      <circle cx="24" cy="96" r="4" fill="#10b981" opacity=".25"/>
+      <circle cx="96" cy="96" r="4" fill="#10b981" opacity=".25"/>
+      <line x1="24" y1="24" x2="60" y2="38" stroke="#10b981" stroke-width="1" opacity=".25"/>
+      <line x1="96" y1="24" x2="60" y2="38" stroke="#10b981" stroke-width="1" opacity=".25"/>
+      <line x1="24" y1="96" x2="60" y2="82" stroke="#10b981" stroke-width="1" opacity=".15"/>
+      <line x1="96" y1="96" x2="60" y2="82" stroke="#10b981" stroke-width="1" opacity=".15"/>
+      <!-- Heart shape -->
+      <path d="M60 88 C40 72, 20 60, 20 45 C20 32, 30 26, 40 26 C48 26, 54 30, 60 37 C66 30, 72 26, 80 26 C90 26, 100 32, 100 45 C100 60, 80 72, 60 88Z"
+        fill="url(#hg)" opacity=".95"/>
+      <!-- Pixel overlay on heart -->
+      <rect x="50" y="42" width="8" height="8" rx="2" fill="white" opacity=".2"/>
+      <rect x="62" y="42" width="8" height="8" rx="2" fill="white" opacity=".15"/>
+      <rect x="44" y="52" width="8" height="8" rx="2" fill="white" opacity=".12"/>
+      <rect x="68" y="52" width="8" height="8" rx="2" fill="white" opacity=".12"/>
+      <!-- Center node -->
+      <circle cx="60" cy="60" r="6" fill="white" opacity=".9"/>
+      <circle cx="60" cy="60" r="3" fill="#10b981"/>
+      <defs>
+        <radialGradient id="hg" cx="50%" cy="40%" r="55%">
+          <stop offset="0%" stop-color="#34d399"/>
+          <stop offset="100%" stop-color="#059669"/>
+        </radialGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <span class="hero-badge">Brand Identity System · 2025</span>
+  <h1>Pharma<em>Via</em></h1>
+  <p class="hero-tagline">Un ecosistema che collega pazienti, caregiver e farmacie attraverso tecnologia con anima.</p>
+  <div class="hero-divider"></div>
+  <span class="hero-essence">High-Tech &amp; High-Touch</span>
+</header>
+
+<!-- ══════════ 01 · LOGO VARIANTS ══════════ -->
+<section>
+  <div class="page">
+    <div class="section-header">
+      <span class="section-num">01 —</span>
+      <h2 class="section-title">Visual Concept</h2>
+    </div>
+
+    <div class="logo-grid">
+
+      <!-- Variante 1 -->
+      <div class="logo-variant">
+        <div class="logo-canvas dark">
+          <svg width="200" height="160" viewBox="0 0 200 160" fill="none">
+            <!-- Wireframe heart with network nodes -->
+            <path d="M100 128 C72 108, 36 88, 36 62 C36 44, 50 36, 64 36 C76 36, 86 42, 100 54 C114 42, 124 36, 136 36 C150 36, 164 44, 164 62 C164 88, 128 108, 100 128Z"
+              stroke="#10b981" stroke-width="1.5" fill="rgba(16,185,129,.06)"/>
+            <!-- Network nodes at heart perimeter -->
+            <circle cx="64" cy="36" r="5" fill="none" stroke="#10b981" stroke-width="1.5"/>
+            <circle cx="136" cy="36" r="5" fill="none" stroke="#10b981" stroke-width="1.5"/>
+            <circle cx="36" cy="62" r="4" fill="#10b981" opacity=".6"/>
+            <circle cx="164" cy="62" r="4" fill="#10b981" opacity=".6"/>
+            <circle cx="100" cy="128" r="5" fill="#10b981"/>
+            <circle cx="100" cy="54" r="6" fill="#10b981" opacity=".8"/>
+            <!-- Connecting lines -->
+            <line x1="64" y1="36" x2="100" y2="54" stroke="#10b981" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>
+            <line x1="136" y1="36" x2="100" y2="54" stroke="#10b981" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>
+            <line x1="36" y1="62" x2="100" y2="54" stroke="#10b981" stroke-width="1" stroke-dasharray="3 3" opacity=".35"/>
+            <line x1="164" y1="62" x2="100" y2="54" stroke="#10b981" stroke-width="1" stroke-dasharray="3 3" opacity=".35"/>
+          </svg>
+        </div>
+        <div class="logo-info">
+          <div class="card-tag tag-ink">Variante A</div>
+          <h4>Network Heart</h4>
+          <p>Cuore in wireframe con nodi circolari ai punti cardinali. Le linee tratteggiate evocano connessione di dati. Uso primario: interfaccia paziente (App), sfondo scuro. Percezione: <strong>tecnologico ma caldo</strong>.</p>
+        </div>
+      </div>
+
+      <!-- Variante 2 -->
+      <div class="logo-variant">
+        <div class="logo-canvas gradient">
+          <svg width="200" height="160" viewBox="0 0 200 160" fill="none">
+            <!-- Pixel/grid heart -->
+            <!-- Row 1 -->
+            <rect x="56" y="36" width="18" height="18" rx="3" fill="#10b981" opacity=".7"/>
+            <rect x="78" y="36" width="18" height="18" rx="3" fill="#10b981" opacity=".9"/>
+            <rect x="104" y="36" width="18" height="18" rx="3" fill="#10b981" opacity=".9"/>
+            <rect x="126" y="36" width="18" height="18" rx="3" fill="#10b981" opacity=".7"/>
+            <!-- Row 2 -->
+            <rect x="34" y="58" width="18" height="18" rx="3" fill="#10b981" opacity=".5"/>
+            <rect x="56" y="58" width="18" height="18" rx="3" fill="#10b981"/>
+            <rect x="78" y="58" width="18" height="18" rx="3" fill="#34d399"/>
+            <rect x="100" y="58" width="18" height="18" rx="3" fill="white" opacity=".9"/>
+            <rect x="122" y="58" width="18" height="18" rx="3" fill="#34d399"/>
+            <rect x="144" y="58" width="18" height="18" rx="3" fill="#10b981"/>
+            <rect x="166" y="58" width="18" height="18" rx="3" fill="#10b981" opacity=".5"/>
+            <!-- Row 3 -->
+            <rect x="56" y="80" width="18" height="18" rx="3" fill="#10b981"/>
+            <rect x="78" y="80" width="18" height="18" rx="3" fill="#34d399"/>
+            <rect x="100" y="80" width="18" height="18" rx="3" fill="#34d399"/>
+            <rect x="122" y="80" width="18" height="18" rx="3" fill="#34d399"/>
+            <rect x="144" y="80" width="18" height="18" rx="3" fill="#10b981"/>
+            <!-- Row 4 -->
+            <rect x="78" y="102" width="18" height="18" rx="3" fill="#10b981" opacity=".8"/>
+            <rect x="100" y="102" width="18" height="18" rx="3" fill="#10b981"/>
+            <rect x="122" y="102" width="18" height="18" rx="3" fill="#10b981" opacity=".8"/>
+            <!-- Row 5 -->
+            <rect x="100" y="124" width="18" height="18" rx="3" fill="#10b981" opacity=".6"/>
+          </svg>
+        </div>
+        <div class="logo-info">
+          <div class="card-tag tag-green">Variante B · Primario</div>
+          <h4>Pixel Heart</h4>
+          <p>Il cuore costruito a pixel/tile. Ogni cella rappresenta un dato, un paziente, una connessione. Forma immediatamente riconoscibile, digital-native. <strong>Logo principale</strong>: app icon, splash screen, packaging.</p>
+        </div>
+      </div>
+
+      <!-- Variante 3 -->
+      <div class="logo-variant">
+        <div class="logo-canvas light">
+          <svg width="220" height="140" viewBox="0 0 220 140" fill="none">
+            <!-- Minimal line heart with pulse wave -->
+            <path d="M110 116 C86 98, 56 80, 56 58 C56 43, 67 37, 79 37 C89 37, 97 42, 110 52 C123 42, 131 37, 141 37 C153 37, 164 43, 164 58 C164 80, 134 98, 110 116Z"
+              fill="none" stroke="#10b981" stroke-width="2"/>
+            <!-- ECG/pulse line cutting through heart -->
+            <polyline points="30,75 60,75 72,48 82,95 92,62 100,75 120,75 130,48 140,95 148,75 190,75"
+              fill="none" stroke="#10b981" stroke-width="2" opacity=".8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Signal dots -->
+            <circle cx="72" cy="48" r="3" fill="#10b981"/>
+            <circle cx="130" cy="48" r="3" fill="#10b981"/>
+          </svg>
+        </div>
+        <div class="logo-info">
+          <div class="card-tag tag-slate">Variante C · CRM</div>
+          <h4>Heartbeat Signal</h4>
+          <p>Profilo del cuore in outline con una linea ECG che lo attraversa orizzontalmente. Evoca monitoraggio clinico e connessione in tempo reale. Uso: <strong>dashboard farmacia</strong>, report, intestazioni istituzionali.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 02 · COLOR ══════════ -->
+<section style="padding-top: 0;">
+  <div class="page">
+    <div class="section-header">
+      <span class="section-num">02 —</span>
+      <h2 class="section-title">Color Strategy</h2>
+    </div>
+
+    <div class="color-section">
+      <div class="color-grid">
+
+        <div class="color-world world-patient">
+          <div class="world-label">Mondo Paziente · App</div>
+          <div class="world-name">Vital Green</div>
+          <p class="world-desc">L'Emerald (#10b981) come primario. Evoca salute, natura, crescita. Rassicura senza medicalizzare. Usato per CTA, icone di stato, progress bar e messaggi di conferma.</p>
+          <div class="swatches">
+            <div class="swatch" style="background:#10b981">#10b981</div>
+            <div class="swatch" style="background:#059669">#059669</div>
+            <div class="swatch" style="background:#34d399">#34d399</div>
+            <div class="swatch" style="background:#6ee7b7">#6ee7b7</div>
+            <div class="swatch" style="background:#d1fae5; color: #059669">#d1fae5</div>
+          </div>
+        </div>
+
+        <div class="color-world world-pharma">
+          <div class="world-label">Mondo Farmacia · CRM</div>
+          <div class="world-name">Slate System</div>
+          <p class="world-desc">Slate/Zinc Gray come primari. Comunicano autorevolezza, rigore professionale e leggibilità dei dati. Il verde appare solo come accento per KPI positivi e allerte priorità bassa.</p>
+          <div class="swatches">
+            <div class="swatch" style="background:#0f172a">#0f172a</div>
+            <div class="swatch" style="background:#1e293b">#1e293b</div>
+            <div class="swatch" style="background:#334155">#334155</div>
+            <div class="swatch" style="background:#475569">#475569</div>
+            <div class="swatch" style="background:#94a3b8">#94a3b8</div>
+          </div>
+        </div>
+
+        <div class="bridge-bar">
+          <h4 style="color:white; font-family:'DM Serif Display',serif; font-size:20px; margin-bottom:12px;">Il Ponte Cromatico</h4>
+          <p style="color:#94a3b8; font-size:13px; line-height:1.8;">
+            Le due palette <strong style="color:white">non competono</strong>: coesistono grazie a un sistema di livelli. Il verde è il <em>segnale di vita</em> che attraversa entrambi i mondi — emerge forte sull'app paziente, appare come accent preciso nella dashboard. Il bianco (#FFFFFF) è il tessuto connettivo universale. Il nero inchiostro (#0f172a) è il contenitore istituzionale condiviso.
+          </p>
+          <div class="gradient-line"></div>
+          <div style="display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:10px; color:#475569; margin-top:6px; letter-spacing:.1em;">
+            <span>EMERALD — Emozione, Salute</span>
+            <span>COESISTENZA</span>
+            <span>SLATE — Precisione, Trust</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 03 · TYPOGRAPHY ══════════ -->
+<section>
+  <div class="page">
+    <div class="section-header">
+      <span class="section-num">03 —</span>
+      <h2 class="section-title">Typography &amp; UI</h2>
+    </div>
+
+    <div class="typo-grid">
+
+      <div class="typo-card typo-patient">
+        <span class="card-tag tag-green">App Paziente</span>
+        <div class="font-meta">DISPLAY — DM SERIF DISPLAY</div>
+        <div class="font-display serif">Cura.<br><em>Sempre.</em></div>
+        <div class="font-meta" style="margin-top:20px;">BODY — DM SANS 300/400/500</div>
+        <p class="font-specimen large">La tua prossima dose di Metformina è prevista per le 08:00 di domani. Riceverai un promemoria.</p>
+        <div class="size-scale">
+          <div class="size-row">
+            <span class="size-label">H1</span>
+            <span style="font-family:'DM Serif Display',serif; font-size:28px; color:#059669; letter-spacing:-.02em; line-height:1">Benvenuto</span>
+          </div>
+          <div class="size-row">
+            <span class="size-label">H2</span>
+            <span style="font-family:'DM Sans',sans-serif; font-size:20px; font-weight:500; color:#1e293b">I tuoi farmaci</span>
+          </div>
+          <div class="size-row">
+            <span class="size-label">Body</span>
+            <span style="font-family:'DM Sans',sans-serif; font-size:17px; font-weight:300; color:#475569; line-height:1.3">Prescrizione aggiornata</span>
+          </div>
+          <div class="size-row">
+            <span class="size-label">Note</span>
+            <span style="font-family:'DM Sans',sans-serif; font-size:14px; color:#94a3b8">Ultima sincronizzazione: 2 min fa</span>
+          </div>
+        </div>
+        <div style="margin-top:20px; padding:16px; background:white; border-radius:10px; border:1px solid rgba(16,185,129,.15);">
+          <p style="font-size:12px; color:#059669; font-weight:600; margin-bottom:6px;">✦ Scelta Senior-First</p>
+          <p style="font-size:13px; color:#475569; line-height:1.65;">Body min. 17px · Line-height 1.75 · Peso 400 come default. Il Serif display nei titoli evoca calore e fiducia, non "App medica".</p>
+        </div>
+      </div>
+
+      <div class="typo-card typo-pharma">
+        <span class="card-tag tag-slate">CRM Farmacia</span>
+        <div class="font-meta" style="color:#64748b">DISPLAY — DM SANS 700</div>
+        <div class="font-display sans" style="font-size:48px; color:#334155; font-weight:700">Analytics<br>Dashboard</div>
+        <div class="font-meta" style="margin-top:20px; color:#64748b">MONO — JETBRAINS MONO 400/500</div>
+        <p style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#475569; line-height:1.8;">
+          RX-2847-B · Dispensato 14/03/25<br>
+          Paziente: M.R. · Età 72 · Alleghe
+        </p>
+        <div class="size-scale" style="border-top-color:rgba(0,0,0,.06)">
+          <div class="size-row">
+            <span class="size-label" style="color:#94a3b8">H1</span>
+            <span style="font-family:'DM Sans',sans-serif; font-size:24px; font-weight:700; color:#1e293b; letter-spacing:-.02em">Riepilogo Ordini</span>
+          </div>
+          <div class="size-row">
+            <span class="size-label" style="color:#94a3b8">Label</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#10b981; letter-spacing:.12em; text-transform:uppercase">STOCK CRITICO</span>
+          </div>
+          <div class="size-row">
+            <span class="size-label" style="color:#94a3b8">Data</span>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#475569">487 / 500 unità · 97.4%</span>
+          </div>
+          <div class="size-row">
+            <span class="size-label" style="color:#94a3b8">Meta</span>
+            <span style="font-family:'DM Sans',sans-serif; font-size:12px; color:#64748b">Aggiornamento automatico · 15s</span>
+          </div>
+        </div>
+        <div style="margin-top:20px; padding:16px; background:#f8fafc; border-radius:10px; border:1px solid #e2e8f0;">
+          <p style="font-size:12px; color:#334155; font-weight:600; margin-bottom:6px;">✦ Scelta Pro-Grade</p>
+          <p style="font-size:13px; color:#475569; line-height:1.65;">JetBrains Mono per valori numerici e codici RX: zero ambiguità tra 0/O, 1/l. DM Sans Bold per heading senza serif: autorevolezza scannable.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 04 · TONE OF VOICE ══════════ -->
+<section style="padding-top: 0;">
+  <div class="page">
+    <div class="section-header">
+      <span class="section-num">04 —</span>
+      <h2 class="section-title">Tone of Voice</h2>
+    </div>
+
+    <div class="tone-grid">
+      <div class="tone-panel tone-patient">
+        <div class="tone-icon">🫶</div>
+        <div class="tone-name green">Rassicurante<br>&amp; Guida</div>
+        <div class="tone-sub green">App Paziente · Caregiver</div>
+        <div class="tone-attrs">
+          <div class="tone-attr">
+            <div class="attr-dot dot-green"></div>
+            <p class="attr-text dark"><strong>Prima persona plurale</strong> — "Ti aiutiamo a", "Insieme possiamo". Mai imperativo secco.</p>
+          </div>
+          <div class="tone-attr">
+            <div class="attr-dot dot-green"></div>
+            <p class="attr-text dark"><strong>Zero gergo medico</strong> — "La tua medicina per il cuore" non "Beta-bloccante".</p>
+          </div>
+          <div class="tone-attr">
+            <div class="attr-dot dot-green"></div>
+            <p class="attr-text dark"><strong>Conferma visiva</strong> — Ogni azione ha feedback positivo: "Fatto ✓", "Ricordato ✓".</p>
+          </div>
+          <div class="tone-attr">
+            <div class="attr-dot dot-green"></div>
+            <p class="attr-text dark"><strong>Prossimità emotiva</strong> — Usa il nome proprio. "Ciao Maria, è ora di…" non "Utente, hai un promemoria".</p>
+          </div>
+          <div class="tone-attr">
+            <div class="attr-dot dot-green"></div>
+            <p class="attr-text dark"><strong>Ottimismo proattivo</strong> — Anticipa il bisogno prima che diventi ansia.</p>
+          </div>
+        </div>
+        <div class="tone-example example-patient">
+          "Maria, la tua scorta di Cardioaspirin si esaurirà tra 5 giorni. Vuoi che avvisiamo la tua farmacia di fiducia per il rinnovo? Ci pensiamo noi."
+        </div>
+      </div>
+
+      <div class="tone-panel tone-pharma">
+        <div class="tone-icon">⚕️</div>
+        <div class="tone-name white">Analitico<br>&amp; Autorevole</div>
+        <div class="tone-sub slate">Dashboard Farmacia · B2B</div>
+        <div class="tone-attrs">
+          <div class="tone-attr">
+            <div class="attr-dot dot-slate"></div>
+            <p class="attr-text light"><strong>Terza persona tecnica</strong> — Dati, non emozioni. "Il sistema rileva", "Lo stock indica".</p>
+          </div>
+          <div class="tone-attr">
+            <div class="attr-dot dot-slate"></div>
+            <p class="attr-text light"><strong>Precisione numerica</strong> — Sempre percentuali, timestamp, ID ricetta. Ambiguità zero.</p>
+          </div>
+          <div class="tone-attr">
+            <div class="attr-dot dot-slate"></div>
+            <p class="attr-text light"><strong>Gerarchia degli alert</strong> — Critico · Attenzione · Info. Linguaggio triage-oriented.</p>
+          </div>
+          <div class="tone-attr">
+            <div class="attr-dot dot-slate"></div>
+            <p class="attr-text light"><strong>Azioni dirette</strong> — CTA chirurgiche: "Approva ordine", "Blocca dispensazione", "Invia report".</p>
+          </div>
+          <div class="tone-attr">
+            <div class="attr-dot dot-slate"></div>
+            <p class="attr-text light"><strong>Compliance-aware</strong> — Ogni messaggio di sistema cita norma o protocollo di riferimento.</p>
+          </div>
+        </div>
+        <div class="tone-example example-pharma">
+          "ALERT STOCK [CRITICO] · Metformina 500mg — 3 unità residue (soglia min: 15). 4 pazienti attivi. Riordino automatico suggerito: +50 unità. [Approva] [Modifica]"
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ BRIDGE ══════════ -->
+<section>
+  <div class="page">
+    <div class="bridge-full">
+      <h2>Un brand, <em>due anime</em>.<br>Un'unica coerenza.</h2>
+      <p>PharmaVia non è un'app medica né un software gestionale. È il <strong style="color:white">punto di incontro</strong> tra la fiducia di un paziente e la responsabilità di un professionista. La Brand Identity non unifica togliendo: <em>amplifica entrambe le identità mantenendo un filo invisibile</em> — il verde, la forma del cuore, la cura di ogni parola.</p>
+      <div class="duality-badges">
+        <span class="duality-badge db-green">Paziente First</span>
+        <span class="duality-badge db-white">⟷</span>
+        <span class="duality-badge db-slate">Pharmacist Grade</span>
+        <span class="duality-badge db-white">⟷</span>
+        <span class="duality-badge db-green">High-Touch</span>
+        <span class="duality-badge db-white">⟷</span>
+        <span class="duality-badge db-slate">High-Tech</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>PHARMAVIIA · BRAND IDENTITY SYSTEM · SENIOR BRAND DESIGNER · 2025 — CONFIDENTIAL</p>
+</footer>
+
+</body>
+</html>
